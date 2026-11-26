@@ -238,6 +238,16 @@ footer{background:#180408;color:#d8bd7b;text-align:center;padding:45px 20px;font
   border:1px solid #d6ad5580; cursor:pointer; border-radius:3px;
 }
 .gallery-grid img:hover{opacity:.86;transform:scale(.985)}
+.gallery-grid img:nth-child(n+7){display:none}
+.gallery-grid.expanded img{display:block}
+.gallery-more-btn{
+  display:block;margin:28px auto 0;padding:12px 30px;
+  border:1px solid var(--gold);border-radius:30px;
+  background:linear-gradient(135deg,#f1cf7d,#b98932);
+  color:#2b090d;font:600 11px Montserrat,sans-serif;
+  letter-spacing:1px;cursor:pointer;
+}
+.gallery-more-btn:hover{filter:brightness(1.06)}
 #modal{z-index:100;gap:12px}
 #modal .modal-image-wrap{position:relative;display:flex;align-items:center;justify-content:center;max-width:92vw;max-height:88vh}
 #modal img{display:block;max-width:82vw;max-height:82vh;object-fit:contain}
@@ -588,7 +598,18 @@ body:not(.locked) > nav{display:flex !important}
     <img src="assets/images/prewed8.jpg" onerror="this.src='assets/images/cover.jpg'" alt="Ilham & Qonita 8" onclick="openImg(this.src)">
     <img src="assets/images/prewed9.jpg" onerror="this.src='assets/images/cover.jpg'" alt="Ilham & Qonita 9" onclick="openImg(this.src)">
     <img src="assets/images/prewed10.jpg" onerror="this.src='assets/images/cover.jpg'" alt="Ilham & Qonita 10" onclick="openImg(this.src)">
+    <img src="assets/images/prewed11.jpg" onerror="this.src='assets/images/cover.jpg'" alt="Ilham & Qonita 11" onclick="openImg(this.src)">
+    <img src="assets/images/prewed12.jpg" onerror="this.src='assets/images/cover.jpg'" alt="Ilham & Qonita 12" onclick="openImg(this.src)">
+    <img src="assets/images/prewed13.jpg" onerror="this.src='assets/images/cover.jpg'" alt="Ilham & Qonita 13" onclick="openImg(this.src)">
+    <img src="assets/images/prewed14.jpg" onerror="this.src='assets/images/cover.jpg'" alt="Ilham & Qonita 14" onclick="openImg(this.src)">
+    <img src="assets/images/prewed15.jpg" onerror="this.src='assets/images/cover.jpg'" alt="Ilham & Qonita 15" onclick="openImg(this.src)">
+    <img src="assets/images/prewed16.jpg" onerror="this.src='assets/images/cover.jpg'" alt="Ilham & Qonita 16" onclick="openImg(this.src)">
+    <img src="assets/images/prewed17.jpg" onerror="this.src='assets/images/cover.jpg'" alt="Ilham & Qonita 17" onclick="openImg(this.src)">
+    <img src="assets/images/prewed18.jpg" onerror="this.src='assets/images/cover.jpg'" alt="Ilham & Qonita 18" onclick="openImg(this.src)">
+    <img src="assets/images/prewed19.jpg" onerror="this.src='assets/images/cover.jpg'" alt="Ilham & Qonita 19" onclick="openImg(this.src)">
+    <img src="assets/images/prewed20.jpg" onerror="this.src='assets/images/cover.jpg'" alt="Ilham & Qonita 20" onclick="openImg(this.src)">
   </div>
+  <button class="gallery-more-btn" id="galleryMoreBtn" type="button" aria-expanded="false">Cek Selengkapnya</button>
 </section>
 
 <section class="family" id="family">
@@ -710,6 +731,15 @@ musicBtn.addEventListener('click',()=>{
   if(music.paused){music.play();musicBtn.classList.add('playing')}else{music.pause();musicBtn.classList.remove('playing')}
 });
 const galleryImages = Array.from(document.querySelectorAll('.gallery-grid img'));
+const galleryMoreBtn = document.getElementById('galleryMoreBtn');
+if(galleryMoreBtn){
+  galleryMoreBtn.addEventListener('click',()=>{
+    const grid = document.querySelector('.gallery-grid');
+    const expanded = grid.classList.toggle('expanded');
+    galleryMoreBtn.textContent = expanded ? 'Tampilkan Lebih Sedikit' : 'Cek Selengkapnya';
+    galleryMoreBtn.setAttribute('aria-expanded', String(expanded));
+  });
+}
 let currentGalleryIndex = 0;
 function showGalleryImage(index){
   if(!galleryImages.length) return;
