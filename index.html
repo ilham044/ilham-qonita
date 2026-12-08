@@ -7,7 +7,7 @@
 <title>Ilham & Qonita — Wedding Invitation</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&family=Caveat:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--maroon:#650b17;--maroon2:#3b0610;--gold:#d6ad55;--cream:#f8f0df;--black:#130d0d}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:#29191a;font-family:Montserrat,sans-serif}
@@ -436,6 +436,121 @@ body:not(.locked) > nav{display:flex !important}
   .gift-card{padding:26px 18px}
 }
 
+
+
+/* ===== About Groom: layout mengikuti referensi ===== */
+.about-groom{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  max-width:none;
+  min-height:690px;
+  padding:76px 7% 70px;
+  color:#fff0dc;
+  background:
+    radial-gradient(ellipse at 18% 20%,rgba(190,126,76,.22),transparent 42%),
+    radial-gradient(ellipse at 82% 75%,rgba(20,7,3,.35),transparent 48%),
+    repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 4px),
+    linear-gradient(115deg,#583321 0%,#70452e 48%,#4a291d 100%);
+}
+.about-groom:before{
+  content:"";
+  position:absolute;inset:0;z-index:-1;pointer-events:none;
+  opacity:.22;
+  background-image:radial-gradient(rgba(255,230,195,.35) .65px,transparent .8px);
+  background-size:4px 4px;
+}
+.about-groom-inner{
+  width:min(900px,100%);
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:1.05fr .95fr;
+  align-items:center;
+  gap:64px;
+}
+.about-groom-copy{text-align:center}
+.about-groom-kicker{
+  margin:0 0 10px;
+  color:#f7e4c9;
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:3px;
+}
+.about-groom-name{
+  margin:0;
+  color:#fff0d8;
+  font:italic 700 clamp(54px,7vw,82px)/1 "Caveat",cursive;
+  text-transform:uppercase;
+}
+.about-groom-role{
+  margin:18px 0 25px;
+  color:#f0d4b2;
+  font:italic 15px/1.6 "Cormorant Garamond",serif;
+}
+.about-groom-heart{
+  margin:0 auto 24px;
+  color:#f8e7ce;
+  font-size:23px;
+  letter-spacing:5px;
+}
+.about-groom-message{
+  max-width:440px;
+  margin:0 auto 22px;
+  color:#fff0dc;
+  font:500 20px/1.55 "Caveat",cursive;
+}
+.about-groom-sign{
+  margin:32px 0 0;
+  color:#fff0dc;
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:2px;
+  line-height:2;
+}
+.about-groom-sign small{
+  display:block;
+  font-size:9px;
+  letter-spacing:1px;
+}
+.about-groom-photo-wrap{
+  position:relative;
+  width:min(350px,100%);
+  justify-self:center;
+}
+.about-groom-photo{
+  display:block;
+  width:100%;
+  aspect-ratio:3/4;
+  object-fit:cover;
+  border:3px solid rgba(255,238,213,.75);
+  box-shadow:0 5px 20px #16090499,0 0 0 5px #ffffff12;
+}
+.about-groom-photo-wrap:after{
+  content:"♡";
+  position:absolute;
+  right:18px;
+  top:18%;
+  color:#fff0dc;
+  font:38px "Cormorant Garamond",serif;
+  text-shadow:0 2px 8px #0008;
+}
+.about-groom-caption{
+  grid-column:1/-1;
+  margin:-38px 0 0;
+  text-align:center;
+  color:#f0d4b2;
+  font:italic 17px "Cormorant Garamond",serif;
+}
+@media(max-width:750px){
+  .about-groom{padding:65px 7% 55px;min-height:0}
+  .about-groom-inner{grid-template-columns:1fr;gap:30px}
+  .about-groom-copy{order:1}
+  .about-groom-photo-wrap{order:2;width:min(300px,82%)}
+  .about-groom-caption{order:3;margin:0}
+  .about-groom-name{font-size:64px}
+  .about-groom-message{font-size:19px}
+}
+
 </style>
 </head>
 <body class="locked">
@@ -464,7 +579,7 @@ body:not(.locked) > nav{display:flex !important}
 
 <nav>
   <div class="brand">Ilham & Qonita</div>
-  <div class="links"><a href="#home">HOME</a><a href="#couple">MEMPELAI</a><a href="#story">OUR STORY</a><a href="#gallery">GALERI</a><a href="#family">KELUARGA</a><a href="#gift">GIFT</a><a href="#rsvp">RSVP</a></div>
+  <div class="links"><a href="#home">HOME</a><a href="#couple">MEMPELAI</a><a href="#story">OUR STORY</a><a href="#about-groom">ABOUT GROOM</a><a href="#gallery">GALERI</a><a href="#family">KELUARGA</a><a href="#gift">GIFT</a><a href="#rsvp">RSVP</a></div>
 </nav>
 
 <main>
@@ -521,8 +636,35 @@ body:not(.locked) > nav{display:flex !important}
   </div>
 </section>
 
-
-
+<section class="about-groom" id="about-groom">
+  <div class="about-groom-inner">
+    <div class="about-groom-copy">
+      <p class="about-groom-kicker">A LITTLE SOMETHING BY</p>
+      <h2 class="about-groom-name">ILHAM</h2>
+      <p class="about-groom-role">Groom-to-be,<br>and the guy behind this invitation.</p>
+      <div class="about-groom-heart">— ♡ —</div>
+      <p class="about-groom-message">
+        “Halo, aku Ilham!<br>
+        Undangan ini aku desain sendiri, dengan sepenuh hati
+        untuk seseorang yang sebentar lagi akan menjadi teman hidupku.
+      </p>
+      <p class="about-groom-message">
+        Semoga kalian suka dengan hasilnya. Terima kasih sudah
+        menjadi bagian dari cerita dan hari bahagia kami. Sampai bertemu!”
+      </p>
+      <p class="about-groom-sign">MADE WITH LOVE
+        <small>(AND A LITTLE BIT OF DRAMA)</small>
+      </p>
+    </div>
+    <div class="about-groom-photo-wrap">
+      <img class="about-groom-photo"
+           src="assets/images/groom.jpg"
+           onerror="this.src='assets/images/cover.jpg'"
+           alt="Foto Ilham, calon mempelai pria">
+    </div>
+    <p class="about-groom-caption">A small page, made with a big heart.</p>
+  </div>
+</section>
 
 <section class="details">
   <!-- Siluet Rumah Gadang dan ukiran Minangkabau dekoratif -->
