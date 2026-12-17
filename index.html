@@ -39,7 +39,7 @@ body.locked{overflow:hidden}.cover{position:fixed;inset:0;z-index:50;display:fle
   transition:transform .2s ease,box-shadow .2s ease;
   -webkit-tap-highlight-color:transparent;
 }
-.music-note svg{width:31px;height:31px;display:block;fill:currentColor}
+.music-note svg{width:38px;height:38px;display:block;fill:currentColor}
 .music-note:focus-visible{outline:3px solid #fff;outline-offset:4px}
 .music-note:active{transform:scale(.92)}
 .music-note.playing{animation:musicPulse 1.8s ease-in-out infinite}
@@ -47,7 +47,7 @@ body.locked{overflow:hidden}.cover{position:fixed;inset:0;z-index:50;display:fle
   0%,100%{box-shadow:0 5px 22px #0009,0 0 0 4px #d6ad5533}
   50%{box-shadow:0 6px 26px #000b,0 0 0 9px #d6ad5522}
 }
-@media(max-width:750px){.music-note{top:64px;right:13px;width:58px;height:58px}.music-note svg{width:29px;height:29px}}
+@media(max-width:750px){.music-note{top:112px;right:16px;width:44px;height:44px;border-width:1.5px;box-shadow:0 3px 12px #0008,0 0 0 2px #d6ad5533}.music-note svg{width:31px;height:31px}}
 nav{position:fixed;top:0;left:0;right:0;z-index:15;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;color:#fff;background:linear-gradient(#180407aa,transparent);mix-blend-mode:normal}nav .brand{font-family:"Cormorant Garamond";font-size:22px}nav .links{display:flex;gap:24px;font-size:11px;letter-spacing:1px}nav a{color:#fff;text-decoration:none}
 section{padding:90px 7%;max-width:1200px;margin:auto}.hero{min-height:100vh;display:flex;align-items:flex-end;padding-bottom:100px;color:#fff;background:linear-gradient(180deg,#0002,#170409aa),url("assets/images/cover.jpg") center/cover fixed no-repeat;max-width:none}.hero-content{max-width:900px;margin:auto;text-align:center}.hero h1{font:600 clamp(55px,10vw,120px)/.85 "Cormorant Garamond";margin:10px}.hero p{font:300 14px Montserrat;letter-spacing:3px}
 .title{font:600 52px "Cormorant Garamond";color:var(--maroon);text-align:center;margin:0}.subtitle{text-align:center;max-width:650px;margin:15px auto 45px;line-height:1.8;font-size:14px}
@@ -541,7 +541,7 @@ body:not(.locked) > nav{display:flex !important}
   <source src="assets/music/music.MP3" type="audio/mpeg">
 </audio>
 <button class="music-note" id="musicBtn" type="button" title="Putar atau jeda musik" aria-label="Putar atau jeda musik">
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13h-2V5.7l-8 1.34V18a3.5 3.5 0 1 1-2-3.16V18a1.5 1.5 0 1 0 2 1.42V8.74l8-1.34V16a3.5 3.5 0 1 1-2-3.16V5.7l-8 1.34V18H9z"/></svg>
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M11.1 5.1c1.8-.8 3.8.1 4.5 1.9.7 1.7-.2 3.7-1.9 4.4-1.8.8-3.8-.1-4.5-1.9-.7-1.7.2-3.7 1.9-4.4Zm10.2 5.1c1.8-.8 3.8.1 4.5 1.9.7 1.7-.2 3.7-1.9 4.4-1.8.8-3.8-.1-4.5-1.9-.7-1.7.2-3.7 1.9-4.4ZM10.2 9.5 3.2 18l9.1 6.1 8.2-8.1-1.9-1.9-6.6 6.5-5.2-3.5 5.3-6.4-1.9-1.2Z"/></svg>
 </button>
 
 <nav>
