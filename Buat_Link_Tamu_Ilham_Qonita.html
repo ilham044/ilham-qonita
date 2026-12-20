@@ -77,11 +77,16 @@ button{
  color:#2b090d;
  font-weight:700;
  cursor:pointer;
- font-family:Montserrat,sans-serif
+ font-family:Montserrat,sans-serif;
+ transition:.2s
 }
 
 button:hover{
  background:#c49a42
+}
+
+button:active{
+ transform:scale(.98)
 }
 
 .result{
@@ -141,7 +146,7 @@ Buat link undangan personal tanpa mengedit kodingan.
 <input
  id="name"
  type="text"
- placeholder="Contoh: Nabila & Pasangan"
+ placeholder="Contoh: Ilham & Pasangan"
  autocomplete="off"
 >
 
@@ -156,7 +161,7 @@ Buat Link Undangan
 <div id="link"></div>
 
 <button type="button" onclick="copyLink()">
-Salin Link Undangan
+Salin Pesan Undangan
 </button>
 
 <button type="button" onclick="sendWhatsApp()">
@@ -167,15 +172,14 @@ Kirim via WhatsApp
 
 <p class="note">
 Cara pakai: ketik nama tamu, lalu klik Buat Link Undangan.
-Alamat website sudah otomatis terisi.
-Nama tamu akan ditampilkan sesuai nama yang dimasukkan.
+Klik Salin Pesan Undangan untuk menyalin seluruh kalimat
+beserta link, atau klik Kirim via WhatsApp.
 </p>
 
 </main>
 
 <script>
 
-// Membuat link undangan personal
 function createLink(){
 
  const base=document.getElementById('base').value.trim();
@@ -210,8 +214,7 @@ function createLink(){
 
 }
 
-
-// Satu sumber pesan untuk kedua tombol
+// Satu sumber pesan untuk tombol salin dan WhatsApp
 function getInvitationMessage(){
 
  const name=document.getElementById('name').value.trim();
@@ -219,11 +222,13 @@ function getInvitationMessage(){
 
  return `Assalamu'alaikum Warahmatullahi Wabarakatuh.
 
-Dengan penuh kebahagiaan, kami mengundang Bapak/Ibu/Saudara/i ${name} untuk hadir di acara pernikahan kami.
+Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud mengundang Bapak/Ibu/Saudara/i
+${name}
+untuk menghadiri acara pernikahan kami.
 
 Ilham & Qonita
 
-Detail acara dan undangan dapat dibuka melalui link berikut:
+Untuk informasi lengkap mengenai acara, silakan buka undangan berikut:
 
 ${link}
 
@@ -231,10 +236,12 @@ Merupakan kebahagiaan bagi kami atas kehadiran dan doa restunya.
 
 Wassalamu'alaikum Warahmatullahi Wabarakatuh.
 
+Hormat kami,
+Ilham & Qonita`;
+
 }
 
-
-// Salin seluruh pesan undangan
+// Salin seluruh kalimat beserta link
 async function copyLink(){
 
  const link=document.getElementById('link').textContent.trim();
@@ -248,29 +255,39 @@ async function copyLink(){
 
  try{
 
-  await navigator.clipboard.writeText(message);
-  alert('Pesan undangan berhasil disalin!');
+  if(navigator.clipboard && window.isSecureContext){
+   await navigator.clipboard.writeText(message);
+  }else{
+   throw new Error('Clipboard tidak tersedia');
+  }
+
+  alert('Pesan undangan beserta link berhasil disalin!');
 
  }catch(e){
 
-  const t=document.createElement('textarea');
-  t.value=message;
-  document.body.appendChild(t);
-  t.select();
+  const textarea=document.createElement('textarea');
 
-  const berhasil=document.execCommand('copy');
-  t.remove();
+  textarea.value=message;
+  textarea.style.position='fixed';
+  textarea.style.left='-9999px';
 
-  if(berhasil){
-   alert('Pesan undangan berhasil disalin!');
+  document.body.appendChild(textarea);
+  textarea.focus();
+  textarea.select();
+
+  const success=document.execCommand('copy');
+
+  textarea.remove();
+
+  if(success){
+   alert('Pesan undangan beserta link berhasil disalin!');
   }else{
-   alert('Gagal menyalin pesan. Silakan coba kembali.');
+   alert('Gagal menyalin. Silakan coba kembali.');
   }
 
  }
 
 }
-
 
 // Kirim pesan yang sama melalui WhatsApp
 function sendWhatsApp(){
@@ -290,7 +307,6 @@ function sendWhatsApp(){
 
 }
 
-
 // Tekan Enter untuk membuat link
 document.getElementById('name').addEventListener('keydown',function(e){
 
@@ -304,4 +320,3 @@ document.getElementById('name').addEventListener('keydown',function(e){
 
 </body>
 </html>
-```
