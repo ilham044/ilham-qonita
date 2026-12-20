@@ -215,6 +215,7 @@ footer small{display:block;font:11px Montserrat;color:#fff8;margin-top:8px}
   transition:transform .2s ease,box-shadow .2s ease;
 }
 .gift-copy:hover{transform:translateY(-1px);box-shadow:0 5px 14px #6a421b22}
+.gift-copy.copied{background:linear-gradient(135deg,#e8d49a,#c5a45a);color:#21452a}
 .gift-note{max-width:600px;margin:25px auto 0;color:#7d6a5d;font:italic 17px/1.6 "Cormorant Garamond",serif}
 @media(max-width:600px){
  .gift-section{padding:65px 5%}
@@ -397,7 +398,7 @@ footer small{display:block;font:11px Montserrat;color:#fff8;margin-top:8px}
       <p class="gift-owner">Atas Nama: <strong>Ilham</strong></p>
       <div class="gift-number-label">NOMOR REKENING</div>
       <p class="gift-number" id="rekeningIlham">706658827200</p>
-      <button class="copy-rekening" onclick="salinRekening('706658827200', this)">Salin Nomor Rekening</button>
+      <button class="gift-copy" type="button" data-rekening="706658827200">Salin Nomor Rekening</button>
     </div>
 
     <div class="gift-card qris-card">
@@ -416,7 +417,7 @@ footer small{display:block;font:11px Montserrat;color:#fff8;margin-top:8px}
       <p class="gift-owner">Atas Nama: <strong>Qonita Izzati Zahra</strong></p>
       <div class="gift-number-label">NOMOR REKENING</div>
       <p class="gift-number" id="rekeningQonita">707087145100</p>
-      <button class="copy-rekening" onclick="salinRekening('707087145100', this)">Salin Nomor Rekening</button>
+      <button class="gift-copy" type="button" data-rekening="707087145100">Salin Nomor Rekening</button>
     </div>
   </div>
 
@@ -614,23 +615,40 @@ footer small{display:block;font:11px Montserrat;color:#fff8;margin-top:8px}
     });
   });
 
- // Salin no rekening
-  async function salinRekening(nomor, tombol) {
-  try {
-    await navigator.clipboard.writeText(nomor);
+ // Salin nomor rekening — mendukung browser modern dan fallback.
+  document.querySelectorAll(".gift-copy").forEach((tombol) => {
+    tombol.addEventListener("click", async () => {
+      const nomor = tombol.dataset.rekening;
+      const teksAwal = tombol.textContent;
 
-    const teksAwal = tombol.innerText;
-    tombol.innerText = '✓ Berhasil Disalin!';
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(nomor);
+        } else {
+          const area = document.createElement("textarea");
+          area.value = nomor;
+          area.setAttribute("readonly", "");
+          area.style.position = "fixed";
+          area.style.opacity = "0";
+          document.body.appendChild(area);
+          area.select();
+          const berhasil = document.execCommand("copy");
+          area.remove();
+          if (!berhasil) throw new Error("Penyalinan tidak berhasil");
+        }
 
-    setTimeout(() => {
-      tombol.innerText = teksAwal;
-    }, 2000);
+        tombol.textContent = "✓ Berhasil Disalin!";
+        tombol.classList.add("copied");
+        window.setTimeout(() => {
+          tombol.textContent = teksAwal;
+          tombol.classList.remove("copied");
+        }, 2000);
+      } catch (err) {
+        window.prompt("Salin nomor rekening berikut:", nomor);
+      }
+    });
+  });
 
-  } catch (err) {
-    alert('Gagal menyalin. Silakan salin manual: ' + nomor);
-  }
-}
- 
   // Video dijeda saat bagian video tidak terlihat di layar.
   const video = $("preweddingVideo");
   if ("IntersectionObserver" in window && video) {
