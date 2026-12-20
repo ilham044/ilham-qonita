@@ -258,7 +258,7 @@ footer small{display:block;font:11px Montserrat;color:#fff8;margin-top:8px}
 
 <main>
 <section class="hero" id="home"><div class="hero-content">
-  <p>THE WEDDING OF</p><h1>Ilham & Qonita</h1><p>MINGGU • 27 DESEMBER 2026</p> <br> <p>Two hearts, one journey, forever.</p>
+  <p>THE WEDDING OF</p><h1>Ilham & Qonita</h1><p><b>MINGGU • 27 DESEMBER 2026</p></b>
   <div style="margin-top:30px"><button class="btn" type="button" onclick="document.querySelector('#couple').scrollIntoView({behavior:'smooth'})">MEMPELAI</button></div>
 </div></section>
 
@@ -614,6 +614,23 @@ footer small{display:block;font:11px Montserrat;color:#fff8;margin-top:8px}
     });
   });
 
+ // Salin no rekening
+  async function salinRekening(nomor, tombol) {
+  try {
+    await navigator.clipboard.writeText(nomor);
+
+    const teksAwal = tombol.innerText;
+    tombol.innerText = '✓ Berhasil Disalin!';
+
+    setTimeout(() => {
+      tombol.innerText = teksAwal;
+    }, 2000);
+
+  } catch (err) {
+    alert('Gagal menyalin. Silakan salin manual: ' + nomor);
+  }
+}
+ 
   // Video dijeda saat bagian video tidak terlihat di layar.
   const video = $("preweddingVideo");
   if ("IntersectionObserver" in window && video) {
