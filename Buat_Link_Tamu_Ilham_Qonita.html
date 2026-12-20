@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -140,7 +141,7 @@ Buat link undangan personal tanpa mengedit kodingan.
 <input
  id="name"
  type="text"
- placeholder="Contoh: Ilham"
+ placeholder="Contoh: Nabila & Pasangan"
  autocomplete="off"
 >
 
@@ -167,13 +168,14 @@ Kirim via WhatsApp
 <p class="note">
 Cara pakai: ketik nama tamu, lalu klik Buat Link Undangan.
 Alamat website sudah otomatis terisi.
-Nama tamu akan ditampilkan sesuai nama yang dimasukkan, tanpa tambahan tulisan pasangan.
+Nama tamu akan ditampilkan sesuai nama yang dimasukkan.
 </p>
 
 </main>
 
 <script>
 
+// Membuat link undangan personal
 function createLink(){
 
  const base=document.getElementById('base').value.trim();
@@ -193,15 +195,8 @@ function createLink(){
 
   const url=new URL(base);
 
-  // Hapus seluruh parameter lama, termasuk parameter pasangan
-  url.searchParams.delete('pasangan');
   url.search='';
-
-  // Hanya gunakan parameter nama tamu
   url.searchParams.set('to',name);
-
-  // Pastikan tidak ada parameter pasangan
-  url.searchParams.delete('pasangan');
 
   document.getElementById('link').textContent=url.toString();
 
@@ -215,54 +210,20 @@ function createLink(){
 
 }
 
-async function copyLink(){
 
- const text=document.getElementById('link').textContent;
-
- if(!text){
-  alert('Buat link undangan terlebih dahulu.');
-  return;
- }
-
- try{
-
-  await navigator.clipboard.writeText(text);
-  alert('Link berhasil disalin.');
-
- }catch(e){
-
-  const t=document.createElement('textarea');
-  t.value=text;
-  document.body.appendChild(t);
-  t.select();
-  document.execCommand('copy');
-  t.remove();
-
-  alert('Link berhasil disalin.');
-
- }
-
-}
-
-function sendWhatsApp(){
+// Satu sumber pesan untuk kedua tombol
+function getInvitationMessage(){
 
  const name=document.getElementById('name').value.trim();
- const link=document.getElementById('link').textContent;
+ const link=document.getElementById('link').textContent.trim();
 
- if(!link){
-  alert('Buat link undangan terlebih dahulu.');
-  return;
- }
+ return `Assalamu'alaikum Warahmatullahi Wabarakatuh.
 
- const message=`Assalamu'alaikum Warahmatullahi Wabarakatuh.
-
-Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud mengundang Bapak/Ibu/Saudara/i ${name} untuk menghadiri acara pernikahan kami.
+Dengan penuh kebahagiaan, kami mengundang Bapak/Ibu/Saudara/i ${name} untuk hadir di acara pernikahan kami.
 
 Ilham & Qonita
 
-Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir serta memberikan doa restu.
-
-Untuk informasi lengkap mengenai acara, silakan buka undangan berikut:
+Detail acara dan undangan dapat dibuka melalui link berikut:
 
 ${link}
 
@@ -270,8 +231,58 @@ Merupakan kebahagiaan bagi kami atas kehadiran dan doa restunya.
 
 Wassalamu'alaikum Warahmatullahi Wabarakatuh.
 
-Hormat kami,
-Ilham & Qonita`;
+}
+
+
+// Salin seluruh pesan undangan
+async function copyLink(){
+
+ const link=document.getElementById('link').textContent.trim();
+
+ if(!link){
+  alert('Buat link undangan terlebih dahulu.');
+  return;
+ }
+
+ const message=getInvitationMessage();
+
+ try{
+
+  await navigator.clipboard.writeText(message);
+  alert('Pesan undangan berhasil disalin!');
+
+ }catch(e){
+
+  const t=document.createElement('textarea');
+  t.value=message;
+  document.body.appendChild(t);
+  t.select();
+
+  const berhasil=document.execCommand('copy');
+  t.remove();
+
+  if(berhasil){
+   alert('Pesan undangan berhasil disalin!');
+  }else{
+   alert('Gagal menyalin pesan. Silakan coba kembali.');
+  }
+
+ }
+
+}
+
+
+// Kirim pesan yang sama melalui WhatsApp
+function sendWhatsApp(){
+
+ const link=document.getElementById('link').textContent.trim();
+
+ if(!link){
+  alert('Buat link undangan terlebih dahulu.');
+  return;
+ }
+
+ const message=getInvitationMessage();
 
  const whatsappURL='https://wa.me/?text='+encodeURIComponent(message);
 
@@ -279,13 +290,18 @@ Ilham & Qonita`;
 
 }
 
+
+// Tekan Enter untuk membuat link
 document.getElementById('name').addEventListener('keydown',function(e){
+
  if(e.key==='Enter'){
   createLink();
  }
+
 });
 
 </script>
 
 </body>
 </html>
+```
